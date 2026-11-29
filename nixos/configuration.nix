@@ -17,8 +17,8 @@
     consoleLogLevel = 0;
 
     initrd = {
-      verbose = false;
-      systemd.enable = true;
+      # verbose = false;
+      # systemd.enable = true;
       kernelModules = [ "amdgpu" "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
     };
 
@@ -177,7 +177,7 @@
   # services.xserver.desktopManager.xfce.enable = true;
 
   # COSMIC DE
-  # services.desktopManager.cosmic.enable = true;
+  services.desktopManager.cosmic.enable = true;
 
   # Set greeter
   # GDM
@@ -192,7 +192,7 @@
   # Themed (silent) SDDM
   programs.silentSDDM = {
     enable = true;
-    theme = "nord"; # nord
+    theme = "rei"; # nord
     settings = {
       General = {
         scale = 1.25;
@@ -303,6 +303,14 @@
     # use the example session manager (no others are packaged yet so this is enabled by default,
     # no need to redefine it in your config for now)
     #media-session.enable = true;
+  };
+
+  # NOTE:  renable when upstream fix arrives
+  # Disable x11 bell to stop pipewire from crashing
+  services.pipewire.extraConfig.pipewire."99-disable-x11-bell" = {
+    "context.properties" = {
+      "module.x11.bell" = false;
+    };
   };
 
   # Set up mpd for mpc music player
@@ -599,6 +607,9 @@
     # -- Dd
     dconf-editor
     deja-dup
+    deluge-gtk
+    deno
+
     # discord
     kdePackages.plasma-integration
     kdePackages.frameworkintegration
@@ -629,6 +640,7 @@
     flat-remix-icon-theme
     # floorp-bin
     foliate
+    # fragments
     fuchsia-cursor
 
     # -- Gg
@@ -796,7 +808,7 @@
 
     # -- Yy
     yaru-theme
-    yt-dlp
+    pkgs.unstable.yt-dlp
 
     # -- Zz
     zbar
@@ -807,6 +819,7 @@
   # Flatpak apps.
   services.flatpak.packages = [
     { appId = "de.haeckerfelix.Shortwave"; origin = "flathub"; }
+    { appId = "de.haeckerfelix.Fragments"; origin = "flathub"; }
     { appId = "com.stremio.Stremio"; origin = "flathub"; }
     { appId = "com.github.tchx84.Flatseal"; origin = "flathub"; }
     { appId = "org.musicbrainz.Picard"; origin = "flathub"; }
