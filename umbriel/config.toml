@@ -16,6 +16,16 @@
 files = [
 	"/run/current-system/sw/share/umbriel/effects/border/pulse/effect.toml",
 	"/run/current-system/sw/share/umbriel/effects/border/audio/effect.toml",	
+	"/run/current-system/sw/share/umbriel/effects/animation/reveal/effect.toml",	
+	"/run/current-system/sw/share/umbriel/effects/animation/squash/effect.toml",	
+	"/run/current-system/sw/share/umbriel/effects/cursor/glow/effect.toml",	
+	"/run/current-system/sw/share/umbriel/effects/cursor/trail/effect.toml",	
+	"/run/current-system/sw/share/umbriel/effects/cursor/trail-path/effect.toml",	
+	"/run/current-system/sw/share/umbriel/effects/animation/workspace_wipe/effect.toml",	
+	# "~/.config/umbriel/shaders/community/cursor/blossom-trail/effect.toml",
+	# "~/.config/umbriel/shaders/community/cursor/ghost-thread/effect.toml",
+	# "~/.config/umbriel/shaders/community/cursor/arcane-powder-trail/effect.toml",
+	# "~/.config/umbriel/shaders/community/cursor/singularity-cursor//effect.toml",
 ]
 
 [include.optional]
@@ -27,10 +37,11 @@ files = ["noctalia.toml"]
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
+show_cheatsheet = false
 autostart = [
 	"noctalia",
 	"flatpak run org.signal.Signal --start-in-tray",
-	"sh -c 'sleep 5; easyeffects --gapplication-service'",
+	"sh -c 'sleep 5 && easyeffects --gapplication-service'",
 	"systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
 	"systemctl --user start refresh-rate.service"
 	]
@@ -99,17 +110,17 @@ layout.mode = "scrolling"
 [[workspace]]
 output = "eDP-1"
 index = 3
-layout.mode = "scrolling"
-
-[[workspace]]
-output = "eDP-1"
-index = 4
 layout.mode = "master"
 
 [[workspace]]
 output = "eDP-1"
+index = 4
+layout.mode = "dwindle"
+
+[[workspace]]
+output = "eDP-1"
 index = 5
-layout.mode = "stacking"
+layout.mode = "scrolling"
 
 # ==============================================================================
 # Appearance
@@ -118,21 +129,21 @@ layout.mode = "stacking"
 #
 [appearance]
 border_width = 3
-outer_border_width = 2
+outer_border_width = 0
 prefer_no_csd = true
 
 [colors.border]
-# focused = "#EEEEEEFF"
-unfocused = "#000000FF"
-outer = "#333333FF"
+focused = "#EEEEEEBF"
+unfocused = "#595959BF"
+outer = "#666666FF"
 
 [appearance.blur]
 enabled = true
 optimized = true
 passes = 3
-radius = 6
-noise = 0.04
-brightness = 0.9
+radius = 11
+noise = 0.05
+brightness = 0.7
 contrast = 0.9
 saturation = 1.1
 
@@ -172,6 +183,10 @@ buttons = ["minimize", "maximize", "close"]
 # backdrop = "#000000FF"
 
 # ==============================================================================
+[effects]
+cursor = "trail"
+# cursor = "ghost-thread"
+
 # Effects
 # Every effect is off until a preset is selected; border and window effects
 # scale with overview zoom. Include a bundled preset (adjust /usr for the
@@ -227,7 +242,7 @@ natural_scroll = true
 
 # Set cursor theme
 [input.cursor]
-theme = "Bibata-Modern-Amber"
+theme = "Bibata-Modern-Classic"
 size = 24
 
 # Confine touch input to one display.
@@ -246,7 +261,7 @@ size = 24
 
 # Applications and session
 "Mod+T" = { action = "spawn ghostty", repeat = false }
-"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+P" = "spawn noctalia msg panel-toggle session"
 "Mod+V" = "spawn noctalia msg panel-toggle clipboard"
 "Mod+Q" = { action = "window-close", repeat = false }
@@ -276,6 +291,12 @@ size = 24
 "Mod+Down" = "window-focus-down"
 "Mod+Up" = "window-focus-up"
 "Mod+Right" = "window-focus-right"
+
+# "KP_Up" = "window-focus-up"
+# "KP_Down" = "window-focus-down"
+# "KP_Left" = "window-focus-left"
+# "KP_Right" = "window-focus-right"
+
 # "Mod+H" = "window-focus-left"
 # "Mod+J" = "window-focus-down"
 # "Mod+K" = "window-focus-up"
@@ -289,7 +310,7 @@ size = 24
 "Mod+Ctrl+Shift+Down" = "window-move-or-workspace-down"
 
 # Window state and layout
-# "Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+0" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 # "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
@@ -310,6 +331,7 @@ size = 24
 "Mod+WheelUp" = "window-focus-left"
 "Mod+WheelDown" = "window-focus-right"
 "Mod+O" = { action = "overview-toggle", repeat = false }
+# "KP_Begin" = { action = "overview-toggle", repeat = false }
 
 # Resize
 "Mod+H" = "window-modify-primary-extent -0.05"
@@ -335,8 +357,13 @@ size = 24
 "Mod+7" = "workspace-switch 7"
 "Mod+8" = "workspace-switch 8"
 "Mod+9" = "workspace-switch 9"
+
 "Mod+Ctrl+Down" = "workspace-next"
 "Mod+Ctrl+Up" = "workspace-previous"
+
+# "KP_Next" = "workspace-next"
+# "KP_Prior" = "workspace-previous"
+
 "Mod+Shift+1" = "window-move-to-workspace 1"
 "Mod+Shift+2" = "window-move-to-workspace 2"
 "Mod+Shift+3" = "window-move-to-workspace 3"
@@ -349,7 +376,7 @@ size = 24
 
 # Scratchpad
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-# "Mod+Space" = "scratchpad-toggle"
+"Mod+Space" = "scratchpad-toggle"
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
 "Mod+Tab" = "scratchpad-focus-next"
 
@@ -370,11 +397,17 @@ size = 24
 [layout]
 # mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
 extent_presets = [0.333, 0.5, 0.667]
-gap = 5
+gap = 4
 # What a tiled window's own maximize button does: "column" fills the column,
 # "edges" fills the usable area without struts, gaps, or borders. The
 # window-toggle-maximize action is unaffected.
 # client_maximize = "column"
+
+[layout.struts]
+left = 0
+right = 0
+top = 0
+bottom = 0
 
 [layout.stacking]
 drop_zones = true # Enable edge and corner drop zones when dragging in the stacking layout.
@@ -398,20 +431,20 @@ new_becomes_master = true
 # windows stacked beside it; Mod+Shift+J/K move a tab out of its group or a
 # window into one. Click, scroll, or drag a title to switch, reorder, or pull it
 # out.
-# [layout.tabs]
-# default_display = "normal"
-# new_tab_position = "after_active"
-# middle_click_closes = true
-#
-# [appearance.tab_bar]
-# style = "titles"         # "indicator" draws thin slots without titles
-# height = 24
-# gap = -1                 # space between bar and window; -1 follows layout.gap
+[layout.tabs]
+default_display = "normal"
+new_tab_position = "after_active"
+middle_click_closes = true
+
+[appearance.tab_bar]
+style = "titles"         # "indicator" draws thin slots without titles
+height = 24
+gap = -1                 # space between bar and window; -1 follows layout.gap
 # font = "sans 10"
-# visible = true           # false hides every bar; tabs keep working
-# hide_when_single = false
-# max_tabs = 6            # show at most 6 slots; more tabs scroll
-# overflow = "scroll"      # or "shrink" to fit every tab
+visible = true           # false hides every bar; tabs keep working
+hide_when_single = false
+max_tabs = 6            # show at most 6 slots; more tabs scroll
+overflow = "scroll"      # or "shrink" to fit every tab
 
 # ==============================================================================
 # Window rules
@@ -521,6 +554,10 @@ enabled = true
 enabled = true
 curve = "spring:1,400"
 style = "zoom"
+# effect = "reveal"
+
+# [animation.windows_move]
+# effect = "squash"
 
 [animation.windows_out]
 enabled = true
@@ -550,9 +587,12 @@ blur_optimized = false
 # Overview: https://docs.noctalia.dev/umbriel/workspaces-overview/
 # Animation: https://docs.noctalia.dev/umbriel/animation/
 [hot_corners.top_left]
-enabled = true
+enabled = false
 delay_ms = 500
 action = "overview-open"
+
+[overview]
+background_blur = true
 
 # Window-rule opacity and blur fade on focus changes by default. Disable this
 # independently of border fades, or choose its own duration and curve.
