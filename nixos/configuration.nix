@@ -693,6 +693,8 @@
     helix
     hicolor-icon-theme
     htop
+    hunspell
+    hunspellDicts.en_CA
     hyprpolkitagent
     hyprpicker
 
