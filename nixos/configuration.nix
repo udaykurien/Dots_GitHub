@@ -244,10 +244,10 @@
   # };
   programs.umbriel.enable = true;
   
-  environment.sessionVariables.HYPR_PLUGIN_DIR = pkgs.symlinkJoin {
-    name = "hyprland-plugins";
-    paths = [ pkgs.hyprlandPlugins.hypr-dynamic-cursors ];
-  };
+  # environment.sessionVariables.HYPR_PLUGIN_DIR = pkgs.symlinkJoin {
+  #   name = "hyprland-plugins";
+  #   paths = [ pkgs.hyprlandPlugins.hypr-dynamic-cursors ];
+  # };
 
 
   # NOTE: DMS START >
@@ -413,7 +413,7 @@
         "/nix/store:ro"
       ];
       Environment = {
-        QT_QPA_PLATFORMTHEME = "gtk3";
+        QT_QPA_PLATFORMTHEME = "kde";
         QT_STYLE_OVERRIDE = "Adwaita-Dark";
       };
     };
@@ -428,13 +428,13 @@
   # QT theming
   qt = {
     enable = true;
-    # platformTheme = "qt6ct";
+    platformTheme = "kde";
     style = "breeze";
   };
 
-  environment.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = "kde";
-  };
+  # environment.sessionVariables = {
+  #   QT_QPA_PLATFORMTHEME = "kde";
+  # };
 
   # For time and zone
   environment.etc."environment.d/90-tzdir.conf".text = ''
