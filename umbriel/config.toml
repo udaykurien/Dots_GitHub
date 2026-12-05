@@ -22,8 +22,9 @@ files = [
 	"/run/current-system/sw/share/umbriel/effects/cursor/trail/effect.toml",	
 	"/run/current-system/sw/share/umbriel/effects/cursor/trail-path/effect.toml",	
 	"/run/current-system/sw/share/umbriel/effects/animation/workspace_wipe/effect.toml",	
+	"~/.config/umbriel/shaders/community/cursor/my-first-shader/effect.toml",
 	# "~/.config/umbriel/shaders/community/cursor/blossom-trail/effect.toml",
-	# "~/.config/umbriel/shaders/community/cursor/ghost-thread/effect.toml",
+	"~/.config/umbriel/shaders/community/cursor/ghost-thread/effect.toml",
 	# "~/.config/umbriel/shaders/community/cursor/arcane-powder-trail/effect.toml",
 	# "~/.config/umbriel/shaders/community/cursor/singularity-cursor//effect.toml",
 ]
@@ -184,6 +185,7 @@ buttons = ["minimize", "maximize", "close"]
 
 # ==============================================================================
 [effects]
+# cursor = "red-circle"
 cursor = "trail"
 # cursor = "ghost-thread"
 
@@ -465,6 +467,11 @@ default_maximize = true
 match.app_id = "^dev.noctalia.Noctalia$"
 default_floating = true
 default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^nordvpn-gui$"
+default_floating = true
+default_floating_size_px = { width = 255, height = 900 }
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.UmbrielSharePicker$"
