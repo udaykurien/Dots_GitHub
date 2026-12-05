@@ -129,9 +129,9 @@
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   networking.networkmanager.enable = true;
-
+  
   # Set up custom DNS
-  networking.networkmanager.dns = "none";
+  networking.networkmanager.dns = lib.mkForce "none";
   networking.nameservers = [ "127.0.0.1" ];
 
   services.unbound = {
@@ -153,6 +153,8 @@
     };
   };
 
+  services.nordvpn.enable = true;
+
   # Set up wireshark
   programs.wireshark.enable = true;
 
@@ -170,17 +172,17 @@
 #  services.displayManager.sddm.enable = true;
  # services.desktopManager.plasma6.enable = true;
 
-  # Enable GNOME Desktop Environment:
+  # # Enable GNOME Desktop Environment:
   # services.desktopManager.gnome.enable = true;
 
   # # Enable XFCE desktop environment
   # services.xserver.desktopManager.xfce.enable = true;
 
-  # COSMIC DE
-  services.desktopManager.cosmic.enable = true;
+  # # COSMIC DE
+  # services.desktopManager.cosmic.enable = true;
 
   # Set greeter
-  # GDM
+  # # GDM
   # services.displayManager.gdm.enable = true; #GDM required for GNOME screen locking too
 
   # # COSMIC greeter
@@ -192,7 +194,7 @@
   # Themed (silent) SDDM
   programs.silentSDDM = {
     enable = true;
-    theme = "rei"; # nord
+    theme = "nord"; # nord
     settings = {
       General = {
         scale = 1.25;
@@ -223,7 +225,7 @@
   };
 
   # Enable mango
-  programs.mangowc={
+  programs.mango={
     enable = true;
     package = pkgs.unstable.mango;
   };
@@ -345,7 +347,7 @@
     isNormalUser = true;
     description = "echoes";
     uid = 1000;
-    extraGroups = [ "networkmanager" "wheel" "libvirtd" "docker" "input" "wireshark" ]; # input - for evdev in autokbl
+    extraGroups = [ "networkmanager" "wheel" "libvirtd" "docker" "input" "wireshark" "nordvpn" ]; # input - for evdev in autokbl
     shell = pkgs.zsh;
     packages = with pkgs; [
     #  kdePackages.kate
@@ -575,7 +577,7 @@
     adwaita-icon-theme
     apostrophe
     appimage-run
-    pkgs.unstable.audacity
+    audacity
 
     # -- Bb
     bemenu
