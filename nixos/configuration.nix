@@ -10,6 +10,14 @@
       ./hardware-configuration.nix
     ];
 
+  nixpkgs.overlays = [
+    (self: super: {
+      mpv = super.mpv.override {
+        scripts = [ self.mpvScripts.mpris ];
+      };
+    })
+  ];
+
   # Boot settings.
   boot = {
     kernelPackages = pkgs.linuxPackages; # Default kernel
