@@ -14,6 +14,7 @@
 # https://docs.noctalia.dev/umbriel/configuration/#include
 [include]
 files = [
+	"outputs.toml", # For umbriel display widget to work. Uncomment output (output.eDP-1) settings in this file before removing this import.
 	"/run/current-system/sw/share/umbriel/effects/border/pulse/effect.toml",
 	"/run/current-system/sw/share/umbriel/effects/border/audio/effect.toml",	
 	"/run/current-system/sw/share/umbriel/effects/animation/reveal/effect.toml",	
@@ -86,15 +87,15 @@ autostart = [
 # Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
 # https://docs.noctalia.dev/umbriel/outputs/
 #
-[output.eDP-1]
-mode = "2560x16000@165"
-position = [0, 0]
-scale = 1.25
-vrr = "fullscreen"
-hdr = "auto"
-sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
-workspaces = "dynamic"
-min_workspaces = 6
+# [output.eDP-1]
+# mode = "2560x16000@165"
+# position = [0, 0]
+# scale = 1.25
+# vrr = "fullscreen"
+# hdr = "auto"
+# sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
+# workspaces = "dynamic"
+# min_workspaces = 9
 
 # ==============================================================================
 # Workspaces
