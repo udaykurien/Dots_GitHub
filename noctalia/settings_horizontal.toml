@@ -3,7 +3,7 @@ config_version = 20
 [audio]
 enable_overdrive = true
 sound_theme = "Yaru"
-sound_volume = 0.74999998323619366
+sound_volume = 0.7499999832361937
 spectrum_frame_rate = 30
 
 [bar]
@@ -14,23 +14,34 @@ order = [ "default" ]
     capsule_opacity = 0.0
     capsule_padding = 8.0
     capsule_radius = 8
-    capsule_thickness = 0.61999998986721039
-    center = [ "cpu", "cpu_freq", "temp", "ram", "control-center", "swap", "disk", "network_rx", "network_tx" ]
+    capsule_thickness = 0.6199999898672104
+    center = [
+        "sysmon",
+        "cpu",
+        "cpu_freq",
+        "temp",
+        "battery",
+        "control-center",
+        "ram",
+        "swap",
+        "disk",
+        "network_rx",
+        "network_tx",
+        "bar_5"
+    ]
     end = [
-        "notifications",
-        "privacy",
-        "bar",
         "tray",
-        "widget_2",
+        "privacy",
+        "notifications",
+        "radio",
+        "notes",
         "caffeine",
         "status",
-        "brightness",
+        "group:g6",
+        "group:g5",
         "input_volume",
         "volume",
-        "bluetooth",
-        "battery",
-        "network",
-        "session"
+        "group:g4"
     ]
     font_family = "IBM Plex Sans Medm"
     margin_ends = 0
@@ -38,10 +49,10 @@ order = [ "default" ]
     radius = 0
     radius_bottom_left = 8
     radius_bottom_right = 8
-    scale = 0.90000000596046448
+    scale = 0.8500000052154064
     shadow = false
     show_tooltip = false
-    start = [ "launcher", "group:g1", "weather", "group:g2", "toggle", "workspaces", "bar_3", "btn" ]
+    start = [ "launcher", "group:g1", "weather", "group:g3", "group:g2" ]
     thickness = 38
 
         [bar.default.dead_zone.actions]
@@ -54,7 +65,7 @@ order = [ "default" ]
         enabled = true
         fill = "surface_container"
         id = "g1"
-        members = [ "bar_2", "clock" ]
+        members = [ "bar_2", "bar_4", "textdot", "clock" ]
         opacity = 0.0
         padding = 8.0
         radius = 8.0
@@ -71,8 +82,63 @@ order = [ "default" ]
         padding = 8.0
         radius = 8.0
 
+        [[bar.default.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g6"
+        members = [ "widget_2", "widget" ]
+        opacity = 0.0
+        padding = 8.0
+        radius = 8.0
+        widget_spacing = 20
+
+        [[bar.default.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g3"
+        members = [ "toggle", "btn", "bar_3", "workspaces" ]
+        opacity = 0.0
+        padding = 8.0
+        radius = 8.0
+
+        [[bar.default.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g4"
+        members = [ "network", "bluetooth" ]
+        opacity = 0.0
+        padding = 8.0
+        radius = 8.0
+        widget_spacing = 18
+
+        [[bar.default.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g5"
+        members = [ "brightness", "bar_6" ]
+        opacity = 0.0
+        padding = 8.0
+        radius = 8.0
+        widget_spacing = 18
+
 [control_center]
 sidebar = "full"
+sidebar_section = "none"
+
+    [control_center.calendar]
+    show_week_numbers = true
 
     [[control_center.shortcuts]]
     type = "wifi"
@@ -105,12 +171,11 @@ widget_order = []
 
 [dock]
 active_monitor_only = true
-background_opacity = 0.99999997764825821
+background_opacity = 0.9999999776482582
 cross_axis_padding = 4
 enabled = true
 icon_size = 26
-inactive_opacity = 0.99999997764825821
-main_axis_padding = 8
+inactive_opacity = 0.9999999776482582
 pinned = [
     "com.mitchellh.ghostty",
     "org.gnome.Nautilus",
@@ -121,16 +186,13 @@ pinned = [
     "org.gnome.Resources",
     "steam",
     "de.haeckerfelix.Shortwave",
+    "re.fossplant.songrec",
     "com.stremio.Stremio",
     "org.signal.Signal",
-    "re.fossplant.songrec",
     "com.github.wwmm.easyeffects",
-    "org.wireshark.Wireshark",
-    "dev.noctalia.Noctalia"
+    "org.wireshark.Wireshark"
 ]
-radius = 6
-radius_bottom_left = 10
-radius_bottom_right = 10
+radius = 10
 reserve_space = false
 shadow = false
 show_dots = true
@@ -159,7 +221,7 @@ address = "toronto, canada"
 
 [lockscreen]
 grace_period_seconds = 2
-transition = [ "disc", "fade", "golden", "melt", "vortex", "wipe" ]
+transition = [ "crt" ]
 
 [lockscreen_widgets]
 enabled = true
@@ -175,7 +237,7 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-00000000000000
     box_height = 70.0
     box_width = 400.0
     cx = 1024.0
-    cy = 797.00018310546875
+    cy = 797.0001831054688
     output = "eDP-1"
     placement_height = 1280.0
     placement_width = 2048.0
@@ -218,10 +280,10 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-00000000000000
         shadow = false
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
-    box_height = 256.0
-    box_width = 256.0
+    box_height = 320.0
+    box_width = 384.0
     cx = 1024.0
-    cy = 448.00009155273438
+    cy = 416.0000915527344
     output = "eDP-1"
     placement_height = 1280.0
     placement_width = 2048.0
@@ -231,18 +293,18 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-00000000000000
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
         background = false
         background_color = "on_surface"
-        background_opacity = 0.80000000000000004
+        background_opacity = 0.8
         primary_color = "primary"
-        rotation_speed = 0.80000000000000004
+        rotation_speed = 0.8
         secondary_color = "surface"
         visualization_mode = "bars_rings"
 
 [notification]
-background_opacity = 0.99999997764825821
+background_opacity = 0.9999999776482582
 position = "top_center"
 
 [osd]
-background_opacity = 0.99999997764825821
+background_opacity = 0.9999999776482582
 hide_delay_ms = 2200
 
 [plugin_settings."alexander/screen-toolkit"]
@@ -267,6 +329,28 @@ show_vertical_grid = false
 show_vertical_scroller = false
 show_vertical_tile = false
 
+[plugin_settings."faminec/clock"]
+default_tab = "world"
+
+[plugin_settings."nilsonlinux/world-radio"]
+Panel_open_near_click = true
+Panel_placement = "attached"
+Panel_position = "auto"
+
+[plugin_settings."noctalia/notes"]
+notes_dir = "/home/echoes/Stuff/Notes"
+
+[plugin_settings."noctalia/umbriel-companion"]
+panel_position = "top_left"
+
+[plugin_settings."oldirtty/color_picker"]
+panel_open_near_click = true
+panel_placement = "attached"
+panel_position = "top_right"
+
+[plugin_settings."soul/umbriel-keybinds"]
+config_path = "/home/echoes/.config/umbriel/config.toml"
+
 [plugins]
 auto_update = "all"
 enabled = [
@@ -278,17 +362,23 @@ enabled = [
     "maddingo/hypr-layout-switcher",
     "noctalia/world_clock",
     "aristides/udiskie",
-    "piero-93/battery-power-management",
     "ezequiel/mango_layouts",
     "alexander/screen-toolkit",
     "noctalia/umbriel-companion",
-    "oldirtty/color_picker"
+    "oldirtty/color_picker",
+    "noctalia/lyrics",
+    "faminec/clock",
+    "nilsonlinux/world-radio",
+    "yuuto/calculator",
+    "prponkshe/umbriel-displays"
 ]
 
 [shell]
 avatar_path = "/home/echoes/Pictures/DP/faces/cat.jpg"
 font_family = "IBM Plex Sans Medm"
 polkit_agent = true
+screen_time_enabled = true
+umbriel_audio_provider_enabled = true
 
     [shell.launcher]
     categories = false
@@ -298,8 +388,8 @@ polkit_agent = true
 
     [shell.panel]
     open_near_click_control_center = true
-    session_position = "center"
     shadow = false
+    transparency_mode = "soft"
 
     [[shell.session.actions]]
     action = "lock"
@@ -337,18 +427,17 @@ polkit_agent = true
     variant = "destructive"
 
 [theme]
-builtin = "Ayu"
-community_palette = "ADW-green"
-custom_palette = "muted-orange"
-mode = "auto"
+builtin = "Dracula"
+community_palette = "Tomorrow"
+custom_palette = "light-orange"
+mode = "dark"
 shell_mode = "dark"
 source = "wallpaper"
-sync_color_scheme = false
 wallpaper_scheme = "m3-rainbow"
 
     [theme.templates]
     builtin_ids = [ "cava", "gtk3", "gtk4", "hyprland", "kcolorscheme", "niri", "qt", "umbriel" ]
-    community_ids = [ "zed", "steam" ]
+    community_ids = [ "zen-browser", "zed", "steam" ]
 
 [wallpaper]
 directory = "/home/echoes/Pictures"
@@ -357,13 +446,13 @@ transition = [ "disc", "fade", "melt", "vortex", "wipe" ]
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/echoes/Pictures/gnome-disco-d-7a00e7d5f2fbf744f6888d5a634281ce7da9c671.webp"
+    path = "/home/echoes/Pictures/vector-design-retro-4k-fh.jpg"
 
     [wallpaper.last]
-    path = "/home/echoes/Pictures/gnome-disco-d-7a00e7d5f2fbf744f6888d5a634281ce7da9c671.webp"
+    path = "/home/echoes/Pictures/vector-design-retro-4k-fh.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/echoes/Pictures/gnome-disco-d-7a00e7d5f2fbf744f6888d5a634281ce7da9c671.webp"
+    path = "/home/echoes/Pictures/vector-design-retro-4k-fh.jpg"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -387,7 +476,7 @@ transition_on_startup = true
     palette_source = "wallpaper"
     path = "/home/echoes/Pictures/makima-chainsawy-man-reddit-9zbavxlqcyu91.jpg"
     theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
+    wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -396,10 +485,10 @@ transition_on_startup = true
     wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
-    palette_source = "wallpaper"
+    community_palette = "ADW-green"
+    palette_source = "community"
     path = "/home/echoes/Pictures/osaka-jade-bg-2.jpg"
     theme_mode = "dark"
-    wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
     custom_palette = "very-pale-green"
@@ -426,7 +515,7 @@ transition_on_startup = true
     wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
-    custom_palette = "muted-amber"
+    custom_palette = "muted-indigo"
     palette_source = "custom"
     path = "/home/echoes/Pictures/zdizdislaw-2561197.jpg"
     theme_mode = "dark"
@@ -468,20 +557,20 @@ transition_on_startup = true
     wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
-    palette_source = "wallpaper"
+    community_palette = "Tomorrow"
+    palette_source = "community"
     path = "/home/echoes/Pictures/satellite-1785113660859854.png"
     theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     path = "/home/echoes/Pictures/wallpapersden.com_dark-starfield-hd-minimal-space_3840x2025.jpg"
     theme_mode = "auto"
 
     [[wallpaper.favorite]]
-    custom_palette = "muted-orange"
-    palette_source = "custom"
+    palette_source = "wallpaper"
     path = "/home/echoes/Pictures/PreviousPictures/death-stranding-wallhaven-ey5pwk.jpg"
     theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -490,10 +579,10 @@ transition_on_startup = true
     wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
-    custom_palette = "light-orange"
-    palette_source = "custom"
+    palette_source = "wallpaper"
     path = "/home/echoes/Pictures/cat-minimalism-wallpaper-78568cfa2f7c27791e609942c2099b60.jpg"
     theme_mode = "dark"
+    wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -508,10 +597,10 @@ transition_on_startup = true
     wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
-    palette_source = "wallpaper"
+    community_palette = "Tomorrow"
+    palette_source = "community"
     path = "/home/echoes/Pictures/abstract-colors-8k-gradient-art_bWVlZ2WUmZqaraWkpJRpbWllrWdpZWU-2114031612.jpg"
     theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -538,13 +627,13 @@ transition_on_startup = true
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
-    palette_source = "wallpaper"
+    custom_palette = "light-orange"
+    palette_source = "custom"
     path = "/home/echoes/Pictures/PreviousPictures/wallpaper-1dd2a8.jpg"
     theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
-    custom_palette = "satellite-1785113660859854-rb"
+    custom_palette = "light-blue"
     palette_source = "custom"
     path = "/home/echoes/Pictures/PreviousPictures/Waves Dark 6016x6016.jpg"
     theme_mode = "dark"
@@ -553,7 +642,7 @@ transition_on_startup = true
     palette_source = "wallpaper"
     path = "/home/echoes/Pictures/wallhaven-5gwvz5_2.jpg"
     theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
+    wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -583,10 +672,10 @@ transition_on_startup = true
     path = "/home/echoes/Pictures/PreviousPictures/Zips/Waves Wallpapers/Waves Light 6016x6016.jpg"
 
     [[wallpaper.favorite]]
-    palette_source = "wallpaper"
+    custom_palette = "muted-violet"
+    palette_source = "custom"
     path = "/home/echoes/Pictures/the_veiled_monolith.jpg"
     theme_mode = "dark"
-    wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
     custom_palette = "muted-orange"
@@ -613,10 +702,10 @@ transition_on_startup = true
     wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
-    custom_palette = "satellite-1785113660859854-rb"
-    palette_source = "custom"
+    palette_source = "wallpaper"
     path = "/home/echoes/Pictures/elizer-morcillos-watchtoweronthe-silkrox-calloutwolrdengine-mod01.jpg"
     theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -631,10 +720,10 @@ transition_on_startup = true
     wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
-    palette_source = "wallpaper"
+    custom_palette = "light-orange"
+    palette_source = "custom"
     path = "/home/echoes/Pictures/minimalist-macos-warm-color-palette-2025-best-ultra-hd-high-resolution-4k-desktop-backgrounds-wallpapers-for-mac-linux-and-windows-pc-11-03-2025-1741731580-hd-wallpaper.jpeg"
     theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -649,13 +738,13 @@ transition_on_startup = true
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
-    custom_palette = "green-darker-surface"
-    palette_source = "custom"
+    palette_source = "wallpaper"
     path = "/home/echoes/Pictures/3840x2160-v0-dx8849u2frud1.webp"
     theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
-    custom_palette = "light-orange"
+    custom_palette = "muted-violet"
     palette_source = "custom"
     path = "/home/echoes/Pictures/wallhaven-3q77p6.jpg"
     theme_mode = "dark"
@@ -664,7 +753,7 @@ transition_on_startup = true
     palette_source = "wallpaper"
     path = "/home/echoes/Pictures/Favorites/abstract-dreamscope-dimensions-u5.jpg"
     theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
+    wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -673,7 +762,10 @@ transition_on_startup = true
     wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
+    palette_source = "wallpaper"
     path = "/home/echoes/Pictures/wallhaven-x687ll.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -681,35 +773,83 @@ transition_on_startup = true
     theme_mode = "dark"
     wallpaper_scheme = "m3-rainbow"
 
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/echoes/Pictures/Favourites/wallhaven-3lgk6y.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-rainbow"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/echoes/Pictures/blue-room-wallhaven-zy1xjw.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-rainbow"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/echoes/Pictures/nixos-wallhaven-m3j7q9.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-rainbow"
+
+    [[wallpaper.favorite]]
+    custom_palette = "muted-violet"
+    palette_source = "custom"
+    path = "/home/echoes/Pictures/wallhaven-8xm75o.jpg"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    custom_palette = "muted-violet"
+    palette_source = "custom"
+    path = "/home/echoes/Pictures/PreviousPictures/minimal-tree-wallhaven-4og759.jpg"
+    theme_mode = "auto"
+
+    [[wallpaper.favorite]]
+    community_palette = "Tomorrow"
+    palette_source = "community"
+    path = "/home/echoes/Pictures/Favorites/blue-abstract-5120x2880-25119.jpg"
+    theme_mode = "dark"
+
 [widget.active_window]
 max_length = 80
 title_scroll = "always"
 
 [widget.audio_visualizer]
-bands = 15
-color_1 = "secondary"
-color_2 = "secondary"
-enabled = false
+bands = 32
 interactive = false
 reversed = true
 show_when_idle = true
-width = 72
-
-[widget.bar]
-show_idle_on_horizontal = false
-type = "noctalia/timer:bar"
+width = 64
 
 [widget.bar_2]
+enabled = false
 type = "noctalia/world_clock:bar"
 
 [widget.bar_3]
-show_layout_name = true
 type = "noctalia/umbriel-companion:bar"
 
+[widget.bar_4]
+scale = 1.1
+show_alarm = false
+show_glyph = false
+show_timer = false
+type = "faminec/clock:bar"
+
+[widget.bar_5]
+type = "soul/umbriel-keybinds:bar"
+
+[widget.bar_6]
+type = "prponkshe/umbriel-displays:bar"
+
 [widget.battery]
-show_label = false
+peek_delay_ms = 250
+
+[widget.bluetooth]
+peek = true
+peek_delay_ms = 250
 
 [widget.brightness]
+peek = true
+peek_delay_ms = 250
 show_label = false
 
     [widget.brightness.actions]
@@ -718,12 +858,11 @@ show_label = false
 
 [widget.btn]
 enabled = false
-show_text = true
 type = "ezequiel/mango_layouts:btn"
 update_interval = 100
 
 [widget.clock]
-format = "{:%H:%M}  •  {:%a}, {:%d}"
+format = "{:%a}, {:%d} "
 
 [widget.control-center]
 anchor = true
@@ -740,8 +879,10 @@ visualization = "none"
 visualization = "none"
 
 [widget.input_volume]
-color = "error"
+color = "primary"
 mute_color = "on_surface"
+peek = true
+peek_delay_ms = 250
 show_label = false
 
     [widget.input_volume.actions]
@@ -754,13 +895,17 @@ glyph = "menu-2"
 
 [widget.media]
 artist_first = true
-max_length = 119
+max_length = 129
 min_length = 0
+peek = true
+peek_delay_ms = 250
 rotate_album_art = true
 show_progress = true
 title_scroll = "always"
 
 [widget.network]
+peek = true
+peek_delay_ms = 250
 show_label = false
 
 [widget.network_rx]
@@ -773,13 +918,18 @@ network_speed_compact = true
 network_speed_unit = "mb"
 visualization = "none"
 
+[widget.notes]
+type = "noctalia/notes:notes"
+
 [widget.privacy]
 active_color = "error"
 hide_inactive = true
 icon_spacing = 18
 
+[widget.radio]
+type = "nilsonlinux/world-radio:radio"
+
 [widget.ram]
-glyph = "cpu-2"
 stat = "ram_pct"
 visualization = "none"
 
@@ -787,9 +937,14 @@ visualization = "none"
 enabled = false
 
 [widget.status]
+show_count = false
 type = "aristides/udiskie:status"
 
 [widget.swap]
+visualization = "none"
+
+[widget.sysmon]
+stat = "gpu_usage"
 visualization = "none"
 
 [widget.temp]
@@ -801,9 +956,15 @@ type = "maddingo/hypr-layout-switcher:toggle"
 
 [widget.tray]
 colorize_icons = true
+drawer = true
+glyph_position = "after"
 match_adjacent_spacing = true
+peek = true
 
 [widget.volume]
+mute_color = "primary"
+peek = true
+peek_delay_ms = 250
 show_label = false
 
     [widget.volume.actions]
@@ -813,12 +974,13 @@ show_label = false
 [widget.weather]
 show_condition = false
 
+[widget.widget]
+type = "oldirtty/color_picker:widget"
+
 [widget.widget_2]
 type = "alexander/screen-toolkit:widget"
 
 [widget.workspaces]
-active_pill_size = 1.9000000000000001
-empty_color = "on_surface"
 focused_output_only = true
 occupied_color = "primary"
 scroll_repeat = "steps"
